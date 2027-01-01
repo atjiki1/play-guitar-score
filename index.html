@@ -98,7 +98,38 @@ code{background:var(--pad);padding:1px 6px;border-radius:5px;overflow-wrap:anywh
 <select id="pat" aria-label="리듬"></select>
 <div class="tempo"><button id="bm" aria-label="느리게">−</button><input id="bpm" type="range" min="40" max="200" value="92" aria-label="빠르기"><span><span id="bpmv">92</span><small>빠르기</small></span><button id="bp" aria-label="빠르게">+</button></div>
 </div>
+<style>
+/* 아이패드 스타일: 같은 화면에 옷만 갈아입힌다. 지판은 그대로 둔다 */
+body[data-skin=ios]{--gr:light-dark(#f2f2f6,#000);--bg:light-dark(#fff,#1c1c1e);--ink:light-dark(#1c1c1e,#f5f5f7);--soft:light-dark(#6a6a70,#a5a5ad);--line:light-dark(#dcdce2,#3a3a3e);--fill:light-dark(#e6e6eb,#2f2f33);--act:light-dark(#c4261f,#ff7a70);--pad:light-dark(#fff,#1c1c1e);--solid:light-dark(#c4261f,#d63a32);background:var(--gr);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+[data-skin=ios] header,[data-skin=ios] #deck{background:none;color:var(--ink)}
+[data-skin=ios] h1,[data-skin=ios] .now b,[data-skin=ios] .pad b{font-family:inherit;font-weight:700}[data-skin=ios] h1{font-size:24px}
+[data-skin=ios] .tabs{border:0;background:var(--fill);border-radius:11px;padding:3px}[data-skin=ios] .tabs button{color:var(--ink);border-radius:9px;min-height:42px}[data-skin=ios] .tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px #0003}
+[data-skin=ios] header select{background:var(--bg);color:var(--ink);border:0;font-weight:600;border-radius:12px}
+[data-skin=ios] header .hb{color:var(--act);border:0;padding-inline:10px;font-size:17px}
+[data-skin=ios] #fb{width:calc(100% - 32px);margin:0 16px 12px;border-radius:16px;background:#2b1611}
+[data-skin=ios] .now{padding-top:0}[data-skin=ios] .now button{background:var(--bg);color:var(--act);border:0;border-radius:12px;font-weight:600}
+[data-skin=ios] #v2{margin:0 16px 12px;background:var(--bg);border-radius:16px;overflow:hidden}[data-skin=ios] #v1{padding-top:4px}[data-skin=ios] #kara{border-bottom-width:1px}
+[data-skin=ios] .pad{border-radius:16px}[data-skin=ios] .pad.on{background:var(--solid);color:#fff}[data-skin=ios] .pad.on small{color:#fff}
+[data-skin=ios] #v1 select,[data-skin=ios] #add{border:0;border-radius:12px}[data-skin=ios] #add{color:var(--act);font-weight:600}
+[data-skin=ios] #bar{background:var(--bg);color:var(--ink);margin:0 16px 14px;border-radius:24px;padding:10px 16px;gap:8px 18px}@media(max-width:1180px){[data-skin=ios] #bar{gap:8px 12px}[data-skin=ios] .chip{gap:7px}[data-skin=ios] #bar #pat{width:124px;padding-inline:10px}}
+[data-skin=ios] #bar button,[data-skin=ios] #bar select{background:var(--fill);border:0;color:var(--ink)}[data-skin=ios] #bar #rew{background:none;color:var(--act);padding-inline:4px;order:1}
+[data-skin=ios] #bar .main{width:60px;height:60px;min-width:60px;border-radius:50%;background:var(--solid);font-size:0;line-height:0;padding:0;display:flex;align-items:center;justify-content:center}
+[data-skin=ios] #bar .main::before{content:"";width:22px;height:24px;background:#fff;clip-path:polygon(12% 0,100% 50%,12% 100%)}[data-skin=ios] #bar .main[data-on]::before{width:20px;height:20px;clip-path:none;border-radius:3px}
+[data-skin=ios] .chip{border:0;padding:0;gap:10px;order:2}[data-skin=ios] .chip:has(input:checked){background:none;color:var(--ink);font-weight:400}
+[data-skin=ios] .chip::after{content:"";width:51px;height:31px;border-radius:16px;background:radial-gradient(circle 13px at 15.5px 50%,#fff 96%,#0000) var(--fill);transition:background-color .15s}[data-skin=ios] .chip:has(input:checked)::after{background:radial-gradient(circle 13px at 35.5px 50%,#fff 96%,#0000) var(--solid)}
+[data-skin=ios] .chip:focus-within{outline:none}[data-skin=ios] .chip:has(input:focus-visible){outline:3px solid var(--act)}
+[data-skin=ios] #bar #pat,[data-skin=ios] #bar label:has(#verse){order:3}[data-skin=ios] .tempo{order:4;background:var(--fill);border-radius:14px;gap:0}[data-skin=ios] .tempo input{accent-color:var(--solid)}[data-skin=ios] .tempo button{color:var(--act)!important}
+[data-skin=ios] dialog{background:var(--gr);margin:auto auto 0;border-radius:20px 20px 0 0;max-height:92%;width:min(720px,100%)}[data-skin=ios] dialog[open]{animation:up .28s ease-out}@keyframes up{from{transform:translateY(60%)}}
+[data-skin=ios] dialog .dh{background:var(--gr);border:0}[data-skin=ios] dialog .dh button{border:0;background:none;color:var(--act);font-weight:600;font-size:17px}
+[data-skin=ios] .set{background:var(--bg);border-radius:14px;gap:0;padding:0 16px}[data-skin=ios] .set>*{min-height:56px;display:flex;align-items:center}[data-skin=ios] .set{overflow:hidden}[data-skin=ios] .set>:nth-child(2n+1){position:relative}[data-skin=ios] .set>:nth-child(2n+1):not(:first-child)::before{content:"";position:absolute;top:0;left:0;width:200vw;height:1px;background:var(--line)}
+[data-skin=ios] .set select{border:0;border-radius:0;background:none;text-align-last:right;color:var(--soft)}[data-skin=ios] .set input[type=range]{accent-color:var(--solid);border:0}[data-skin=ios] .set .row{justify-content:flex-end}[data-skin=ios] .set .row button{min-height:40px;border:0;background:var(--fill)}
+[data-skin=ios] #met{appearance:none;-webkit-appearance:none;justify-self:end;width:51px;height:31px;min-height:31px;border:0;border-radius:16px;background:radial-gradient(circle 13px at 15.5px 50%,#fff 96%,#0000) var(--fill)}[data-skin=ios] #met:checked{background:radial-gradient(circle 13px at 35.5px 50%,#fff 96%,#0000) var(--solid)}
+[data-skin=ios] .file,[data-skin=ios] textarea,[data-skin=ios] dialog .db .row>button,[data-skin=ios] dialog .db .row>select{border:0;border-radius:14px}[data-skin=ios] .file{color:var(--act);font-weight:600}[data-skin=ios] .file.go,[data-skin=ios] dialog .go{background:var(--solid);color:#fff}
+[data-skin=ios] code{background:var(--fill)}[data-skin=ios] #msg{border-radius:22px}
+@media(max-width:620px){[data-skin=ios] #fb{width:calc(100% - 20px);margin-inline:10px}[data-skin=ios] #v2{margin-inline:10px}[data-skin=ios] #bar{margin:0 10px 10px;padding:8px 12px;gap:8px 12px}[data-skin=ios] #bar .main{width:50px;height:50px;min-width:50px}[data-skin=ios] .chip{padding:0!important;gap:6px;font-size:14px}[data-skin=ios] .chip::after,[data-skin=ios] .chip:has(input:checked)::after{transform:scale(.8);margin-inline:-5px}}
+</style>
 <dialog id="setd" aria-labelledby="seth"><div class="dh"><h2 id="seth">설정</h2><button data-close>닫기</button></div><div class="db"><div class="set">
+<label for="skin">화면 모양</label><select id="skin"><option value="gtr">기타 스타일</option><option value="ios">아이패드 스타일</option></select>
 <label for="tone">기타 음색</label><select id="tone"><option value="steel">통기타</option><option value="nylon">클래식</option><option value="elec">일렉</option></select>
 <label for="tone2">반주 음색</label><select id="tone2"><option value="">멜로디와 같게</option><option value="steel">통기타</option><option value="nylon">클래식</option><option value="elec">일렉</option></select>
 <label for="capo">카포</label><select id="capo"></select>
@@ -636,7 +667,7 @@ function tick(){
     e.f(Math.max(at,ac.currentTime));run.i++}}
 function stop(){if(run){clearInterval(run.tm);run=null}vis=[];hush();hot=[];if(G.W)dots();labels()}
 let wl=null;async function awake(o){try{if(o&&!wl){wl=await navigator.wakeLock?.request('screen');wl?.addEventListener('release',()=>wl=null)}else if(!o&&wl){const w=wl;wl=null;await w.release()}}catch{}}
-function labels(){awake(!!run);$('auto').textContent=run&&tab===1?'멈춤':'리듬 반복';$('play').textContent=run&&tab===2?'멈춤':'연주'}
+function labels(){awake(!!run);$('auto').textContent=run&&tab===1?'멈춤':'리듬 반복';$('play').textContent=run&&tab===2?'멈춤':'연주';for(const[i,n]of[['auto',1],['play',2]])$(i).toggleAttribute('data-on',!!run&&tab===n)}
 function auto(){if(run)return stop();start([...Array(8)].map((_,i)=>({t:i/2,f:t=>{if($('met').checked&&i%2===0)click(t,i===0);hits(t,pat(i),.78,shape,i)}})),0,()=>true,()=>4)}
 on('auto','click',auto);
 // 듣기 선택: 한쪽만 있는 악보는 그쪽을 늘 연주한다
@@ -779,6 +810,7 @@ function zoom(z){Z=Math.max(.7,Math.min(2.2,Math.round(z*20)/20));$('zv').textCo
 on('zm','click',()=>zoom(Z-.1));on('zp','click',()=>zoom(Z+.1));
 const tempo=d=>{$('bpm').value=+$('bpm').value+d;$('bpm').dispatchEvent(new Event('input'))};on('bm','click',()=>tempo(-4));on('bp','click',()=>tempo(4));
 on('neck','change',()=>{document.body.classList.toggle('fold',!$('neck').checked);relay();save()});
+const dress=()=>{document.body.dataset.skin=$('skin').value||'gtr';relay()};on('skin','change',()=>{dress();save()});
 const dlg=(i,o)=>{const d=$(i);if(o&&!d.open)d.showModal();else if(!o&&d.open)d.close()};
 on('setb','click',()=>dlg('setd',1));on('addb','click',()=>{$('msg2').textContent='';dlg('addd',1)});
 for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})}
@@ -787,7 +819,7 @@ let mt=0;const mo=new MutationObserver(()=>{const t=$('msg').textContent;if(t)$(
 on('t1','click',()=>show(1));on('t2','click',()=>show(2));
 for(const i of['tone','tone2'])on(i,'change',()=>{retone();save()});on('rev','input',()=>{setVol();save()});on('capo','change',()=>{dots();save()});on('vol','input',()=>{setVol();save()});
 on('bpm','input',()=>{$('bpmv').textContent=$('bpm').value;save()});on('pat','change',()=>{handPat=true;save()});on('src','input',()=>save());
-const IDS=['tone','tone2','capo','vol','rev','bpm','pat','key','src'],state=()=>({v:Object.fromEntries(IDS.map(i=>[i,$(i).value])),extra,tab,zoom:Z,neck:$('neck').checked,mel:$('mel').checked,acc:$('acc').checked,xml:xml&&xml.length<4e5?xml:null});
+const IDS=['skin','tone','tone2','capo','vol','rev','bpm','pat','key','src'],state=()=>({v:Object.fromEntries(IDS.map(i=>[i,$(i).value])),extra,tab,zoom:Z,neck:$('neck').checked,mel:$('mel').checked,acc:$('acc').checked,xml:xml&&xml.length<4e5?xml:null});
 let ready=false;function save(){if(!ready)return;try{const s=state();delete s.xml;localStorage.setItem('gtr1',JSON.stringify(s))}catch{}}
 document.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(e.target.tagName))return;
@@ -799,7 +831,7 @@ opt('capo',[...Array(8)].map((_,i)=>[i,i?i+'프렛':'없음']));opt('key',KEYS.m
 function boot(d){
   if(!d?.v)try{d=JSON.parse(localStorage.getItem('gtr1'))}catch{}
   $('src').value=EX[0][1];if(d?.v)for(const i of IDS)if(d.v[i]!=null)$(i).value=d.v[i];if(d?.zoom>=.7&&d.zoom<=2.2)Z=d.zoom;$('zv').textContent=Math.round(Z/1.15*100)+'%';for(const i of['mel','acc','neck'])if(typeof d?.[i]==='boolean')$(i).checked=d[i];extra=(d?.extra||[]).filter(c=>chord(c));
-  document.body.classList.toggle('fold',!$('neck').checked);tab=d?.tab===2?2:1;document.body.dataset.tab=tab;const bp=d?.v?.bpm,bpt=d?.v?.pat;board();if(!attempt(()=>parseText($('src').value))){S=parseText(EX[0][1]);parts()}
+  document.body.classList.toggle('fold',!$('neck').checked);document.body.dataset.skin=$('skin').value||'gtr';tab=d?.tab===2?2:1;document.body.dataset.tab=tab;const bp=d?.v?.bpm,bpt=d?.v?.pat;board();if(!attempt(()=>parseText($('src').value))){S=parseText(EX[0][1]);parts()}
   if(d?.xml&&attempt(()=>parseXML(d.xml)))xml=d.xml;if(bp)$('bpm').value=bp;if(bpt!=null&&PATS[bpt]){$('pat').value=bpt;handPat=true;$('msg').textContent=''}$('bpmv').textContent=$('bpm').value;
   setShape(chord($('key').value),$('key').value);pads();show(d?.tab===2?2:1);ready=true;retone();loadTone('noise')}
 let pw='';const ro=new ResizeObserver(()=>{const w=innerWidth+'/'+innerHeight+'/'+$('sc').clientWidth;if(w!==pw){pw=w;relay()}});
